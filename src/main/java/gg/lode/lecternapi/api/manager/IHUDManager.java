@@ -179,6 +179,14 @@ public interface IHUDManager {
     void setHudHidden(Player player, boolean hidden);
 
     /**
+     * Hides or shows the vanilla "New Recipes Unlocked!" toast. Recipes still reach the recipe book.
+     * Sent again if the player reconnects.
+     */
+    default void setRecipeToastsHidden(Player player, boolean hidden) {
+        // Backward-compatible no-op fallback; the real implementation overrides this.
+    }
+
+    /**
      * Overrides the GUI scale on the player's client.
      *
      * @param player the target player
